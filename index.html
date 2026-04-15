@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Director Portfolio — The Kirk McDonald Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400;1,500&family=Cinzel:wght@300;400;500;600&family=Poppins:wght@200;300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0A0806;
+  --bg2:       #0F0D0A;
+  --bg3:       #141210;
+  --surface:   #1A1814;
+  --gold:      #C8A96E;
+  --gold-dk:   #8a6e3a;
+  --gold-lt:   #E2C98A;
+  --text:      #FAF8F2;
+  --text-mid:  #c8c0b0;
+  --text-dim:  #7a7060;
+  --text-ghost:#4a4030;
+  --ivory:     #F2EDE0;
+  --rule:      rgba(200,169,110,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.6;
+}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dk); }
+
+/* ── UTILITY ── */
+.serif   { font-family: 'Cormorant Garamond', serif; }
+.cinzel  { font-family: 'Cinzel', serif; }
+.eb      { font-family: 'EB Garamond', serif; }
+.gold    { color: var(--gold); }
+.dim     { color: var(--text-dim); }
+
+.eyebrow {
+  font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); font-family: 'Poppins', sans-serif; font-weight: 300;
+}
+
+.gold-rule {
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-dk) 20%, var(--gold) 50%, var(--gold-dk) 80%, transparent);
+  opacity: 0.5;
+}
+
+.gold-rule-left {
+  height: 0.5px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold) 40%, transparent);
+  opacity: 0.6;
+}
+
+/* ── FADE-IN REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-fast {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.reveal-fast.visible { opacity: 1; }
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: linear-gradient(180deg, rgba(10,8,6,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(2px);
+}
+.nav-mark { width: 28px; height: 28px; color: var(--gold); opacity: 0.8; }
+.nav-mark svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim);
+}
+.nav-cta {
+  font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); border: 0.5px solid var(--gold-dk);
+  padding: 7px 16px; background: transparent; cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+/* ══════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow behind logo */
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -52%);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -52%) scale(1); opacity: 0.8; }
+  50%       { transform: translate(-50%, -52%) scale(1.12); opacity: 1; }
+}
+
+/* Decorative horizontal lines */
+.hero-line-l, .hero-line-r {
+  position: absolute;
+  top: 50%; height: 0.5px; width: 180px;
+  background: linear-gradient(90deg, transparent, var(--gold-dk));
+  opacity: 0.3;
+}
+.hero-line-l { left: 0; }
+.hero-line-r { right: 0; background: linear-gradient(270deg, transparent, var(--gold-dk)); }
+
+.hero-arch {
+  width: 90px; height: 90px;
+  color: var(--gold);
+  margin-bottom: 32px;
+  position: relative; z-index: 1;
+  animation: arch-pulse 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(200,169,110,0.3));
+}
+@keyframes arch-pulse {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(200,169,110,0.25)); }
+  50%       { filter: drop-shadow(0 0 28px rgba(200,169,110,0.5)); }
+}
+.hero-arch svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+.hero-eyebrow { margin-bottom: 16px; letter-spacing: 0.3em; }
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 200;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  line-height: 1.0;
+  margin-bottom: 8px;
+}
+
+.hero-sub-rule {
+  width: 40px; height: 0.5px;
+  background: var(--gold);
+  margin: 18px auto;
+  opacity: 0.7;
+}
+
+.hero-role {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px; font-style: italic;
+  color: var(--text-mid);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.hero-company {
+  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: 48px;
+}
+
+.hero-stats {
+  display: flex; gap: 0; margin-top: 16px;
+  border: 0.5px solid var(--rule); border-radius: 2px;
+  overflow: hidden;
+}
+.hero-stat {
+  padding: 16px 32px; text-align: center;
+  border-right: 0.5px solid var(--rule);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-val {
+  font-family: 'Cinzel', serif; font-size: 22px;
+  color: var(--gold); display: block; margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: scroll-bob 2s ease-in-out infinite;
+}
+@keyframes scroll-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+.hero-scroll-line {
+  width: 0.5px; height: 40px;
+  background: linear-gradient(180deg, var(--gold-dk), transparent);
+}
+.hero-scroll-text {
+  font-size: 7px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-ghost);
+}
+
+/* ══════════════════════════════════════════════
+   SECTIONS — SHARED
+══════════════════════════════════════════════ */
+section {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-full { max-width: 100%; padding: 100px 0; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+.section-header { margin-bottom: 60px; }
+.section-num {
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 300;
+  color: var(--text-ghost); letter-spacing: 0.2em;
+  display: block; margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+  color: var(--text); letter-spacing: 0.04em; line-height: 1.1;
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.8;
+  max-width: 540px;
+}
+
+/* ══════════════════════════════════════════════
+   DELIVERABLES GRID
+══════════════════════════════════════════════ */
+.deliverables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
+.deliv-sep { background: var(--rule); }
+
+.deliv-card {
+  padding: 40px 36px;
+  border: 0.5px solid var(--rule);
+  position: relative;
+  transition: background 0.4s;
+  overflow: hidden;
+}
+.deliv-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: linear-gradient(180deg, var(--gold-dk), transparent);
+  transition: width 0.4s;
+  opacity: 0.6;
+}
+.deliv-card:hover { background: rgba(200,169,110,0.03); }
+.deliv-card:hover::before { width: 2px; }
+
+.deliv-num {
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 300;
+  color: var(--text-ghost); letter-spacing: 0.18em;
+  display: block; margin-bottom: 20px;
+}
+.deliv-icon {
+  width: 36px; height: 36px; color: var(--gold);
+  margin-bottom: 18px; opacity: 0.7;
+}
+.deliv-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.deliv-title {
+  font-family: 'Cinzel', serif; font-size: 14px; font-weight: 400;
+  color: var(--text); letter-spacing: 0.08em;
+  margin-bottom: 10px; line-height: 1.3;
+}
+.deliv-desc { font-size: 11px; color: var(--text-dim); line-height: 1.8; margin-bottom: 16px; }
+.deliv-tag {
+  display: inline-block; font-size: 8px; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 3px 8px;
+  border: 0.5px solid var(--gold-dk); color: var(--gold-dk);
+  border-radius: 1px; margin-right: 4px; margin-bottom: 4px;
+}
+.deliv-tag.live { border-color: #3a6e5a; color: #6eb89a; }
+
+/* ══════════════════════════════════════════════
+   BUSINESS CARDS SHOWCASE
+══════════════════════════════════════════════ */
+.cards-bg {
+  background: var(--bg2);
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  padding: 100px 48px;
+}
+
+.cards-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  max-width: 1100px; margin: 0 auto;
+}
+
+/* ─ CARD MINI: THE BONE ─ */
+.mini-card {
+  border-radius: 16px; overflow: hidden;
+  position: relative; aspect-ratio: 310/630;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 0.5px rgba(255,255,255,0.05);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.mini-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.9), 0 0 30px rgba(200,169,110,0.1);
+}
+
+.mc-bone {
+  background: #F2EDE0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; padding: 9% 8% 7%;
+  position: relative;
+}
+.mc-bone::before {
+  content:''; position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.8; pointer-events: none;
+}
+.mc-bone-top { height: 0.5px; background: linear-gradient(90deg, transparent, #8a6e3a 30%, #8a6e3a 70%, transparent); margin-bottom: 12%; opacity: 0.5; }
+.mc-bone-mark { width: 14%; color: #1a1410; flex-shrink: 0; margin-bottom: 3%; }
+.mc-bone-mark svg { width:100%;height:100%; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; }
+.mc-bone-eye { font-size: clamp(4px,1.3vw,6px); letter-spacing:0.2em; text-transform:uppercase; color:#8a6e3a; margin-bottom: 1%; }
+.mc-bone-name { font-family:'Cinzel',serif; font-size:clamp(9px,2.5vw,18px); color:#1a1410; letter-spacing:0.05em; line-height:1.1; margin-bottom:3%; }
+.mc-bone-rule { width:20%; height:0.5px; background:#C8A96E; opacity:0.7; margin-bottom:3%; }
+.mc-bone-role { font-family:'EB Garamond',serif; font-size:clamp(5px,1.5vw,9px); font-style:italic; color:#4a3e28; }
+.mc-bone-space { flex:1; }
+.mc-bone-phone { font-family:'EB Garamond',serif; font-size:clamp(5px,1.5vw,9px); color:#1a1410; }
+.mc-bone-label { font-size:clamp(3px,1vw,5.5px); letter-spacing:0.18em; text-transform:uppercase; color:#b8973e; margin-bottom:1%; }
+.mc-bone-bottom { height:0.5px; background:linear-gradient(90deg,transparent,#8a6e3a 30%,#8a6e3a 70%,transparent); opacity:0.5; margin-top:6%; }
+
+/* ─ CARD MINI: THE OBSIDIAN ─ */
+.mc-obsidian {
+  background: #000; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 8%;
+  position:relative;
+}
+.mc-obsidian::before {
+  content:''; position:absolute; inset:6%;
+  border:0.5px solid rgba(255,255,255,0.07); border-radius:2px; pointer-events:none;
+}
+.mc-obs-mark { width:12%; color:#fff; opacity:0.85; margin-bottom:8%; }
+.mc-obs-mark svg { width:100%;height:100%; fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round; }
+.mc-obs-first { font-family:'Cormorant Garamond',serif; font-size:clamp(12px,3.5vw,24px); font-weight:200; color:#fff; letter-spacing:0.14em; text-transform:uppercase; line-height:1; }
+.mc-obs-last  { font-family:'Cormorant Garamond',serif; font-size:clamp(12px,3.5vw,24px); font-weight:200; color:#fff; letter-spacing:0.14em; text-transform:uppercase; line-height:1; margin-bottom:5%; }
+.mc-obs-rule  { width:12%; height:0.5px; background:#fff; opacity:0.2; margin-bottom:5%; }
+.mc-obs-line  { font-size:clamp(3.5px,1.1vw,7px); letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.35); text-align:center; margin-bottom:2%; }
+.mc-obs-line.hi { color:rgba(255,255,255,0.7); }
+
+/* ─ CARD MINI: THE RAZOR ─ */
+.mc-razor {
+  background: #FAFAF8; width:100%; height:100%;
+  display:flex; flex-direction:column; padding:9% 8% 7% 10%;
+  position:relative; overflow:hidden;
+}
+.mc-razor::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,0.025) 1px,transparent 1px);
+  background-size:14px 14px; pointer-events:none;
+}
+.mc-razor-stripe { position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(180deg,#C8A96E,#8a6e3a); }
+.mc-razor-mark { width:12%; color:#1a1410; margin-bottom:5%; flex-shrink:0; }
+.mc-razor-mark svg { width:100%;height:100%; fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round; }
+.mc-razor-eye  { font-size:clamp(3px,1vw,5.5px); letter-spacing:0.22em; text-transform:uppercase; color:#C8A96E; margin-bottom:2%; }
+.mc-razor-name { font-family:'Cinzel',serif; font-size:clamp(8px,2vw,15px); color:#0A0806; letter-spacing:0.04em; margin-bottom:2%; }
+.mc-razor-role { font-family:'EB Garamond',serif; font-size:clamp(4px,1.2vw,8px); font-style:italic; color:#4a3e28; }
+.mc-razor-div  { height:0.5px; background:#C8A96E; opacity:0.35; margin:5% 0; }
+.mc-razor-space { flex:1; }
+.mc-razor-th { font-size:clamp(3px,0.9vw,5px); letter-spacing:0.18em; text-transform:uppercase; color:#C8A96E; margin-bottom:1%; }
+.mc-razor-td { font-family:'EB Garamond',serif; font-size:clamp(5px,1.4vw,9px); color:#1a1410; margin-bottom:4%; }
+
+.card-label {
+  text-align: center; margin-top: 16px;
+  font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-ghost);
+}
+.card-label-title {
+  font-family: 'Cinzel', serif; font-size: 11px; color: var(--text-dim);
+  letter-spacing: 0.08em; display: block; margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════════════
+   PIPELINE SECTION
+══════════════════════════════════════════════ */
+.pipeline-strip {
+  background: var(--bg3);
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.pipeline-flow {
+  display: flex; align-items: stretch; gap: 0;
+  overflow-x: auto; padding: 0 48px;
+  scrollbar-width: none;
+}
+.pipeline-flow::-webkit-scrollbar { display: none; }
+
+.pipe-step {
+  flex: 1; min-width: 160px; padding: 48px 28px;
+  border-right: 0.5px solid var(--rule);
+  display: flex; flex-direction: column;
+  position: relative;
+  transition: background 0.3s;
+}
+.pipe-step:last-child { border-right: none; }
+.pipe-step:hover { background: rgba(200,169,110,0.03); }
+
+.pipe-num {
+  font-family: 'Cinzel', serif; font-size: 28px; font-weight: 300;
+  color: var(--text-ghost); margin-bottom: 20px; line-height: 1;
+}
+.pipe-title {
+  font-family: 'Cinzel', serif; font-size: 11px; font-weight: 400;
+  color: var(--text); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.pipe-desc { font-size: 10.5px; color: var(--text-dim); line-height: 1.8; flex: 1; }
+.pipe-tool {
+  font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold-dk); margin-top: 14px;
+}
+
+.pipe-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px; z-index: 2;
+  color: var(--gold-dk);
+}
+
+/* ══════════════════════════════════════════════
+   LOFTON TERRACE CASE STUDY
+══════════════════════════════════════════════ */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 0.5px solid var(--rule);
+}
+.case-left {
+  padding: 56px 48px;
+  border-right: 0.5px solid var(--rule);
+}
+.case-right {
+  padding: 56px 48px;
+  display: flex; flex-direction: column; gap: 0;
+}
+.case-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300;
+  color: var(--text); margin-bottom: 8px; line-height: 1.1;
+}
+.case-address {
+  font-family: 'EB Garamond', serif; font-size: 14px; font-style: italic;
+  color: var(--gold); margin-bottom: 20px;
+}
+.case-desc { font-size: 12px; color: var(--text-dim); line-height: 1.9; margin-bottom: 24px; }
+
+.clip-list { display: flex; flex-direction: column; gap: 0; }
+.clip-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 12px 0; border-bottom: 0.5px solid rgba(200,169,110,0.08);
+}
+.clip-item:last-child { border-bottom: none; }
+.clip-n {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(200,169,110,0.08); border: 0.5px solid var(--gold-dk);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 9px; color: var(--gold);
+  flex-shrink: 0; margin-top: 1px;
+}
+.clip-n.money { background: #0F6E56; border-color: #0F6E56; color: #fff; }
+.clip-info-title { font-size: 12px; font-weight: 400; color: var(--text); margin-bottom: 2px; }
+.clip-info-sub { font-size: 10.5px; color: var(--text-dim); line-height: 1.6; }
+
+.case-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--rule);
+  margin-top: 24px;
+}
+.case-stat {
+  padding: 18px 16px; text-align: center;
+  border-right: 0.5px solid var(--rule);
+}
+.case-stat:last-child { border-right: none; }
+.case-stat-val {
+  font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold);
+  display: block; margin-bottom: 4px;
+}
+.case-stat-lbl { font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+
+/* ══════════════════════════════════════════════
+   PROMPT LIBRARY
+══════════════════════════════════════════════ */
+.prompt-grid { display: flex; flex-direction: column; gap: 0; }
+
+.prompt-item {
+  padding: 32px 36px;
+  border: 0.5px solid var(--rule);
+  border-bottom: none;
+  position: relative;
+  transition: background 0.3s;
+}
+.prompt-item:last-child { border-bottom: 0.5px solid var(--rule); }
+.prompt-item:hover { background: rgba(200,169,110,0.025); }
+
+.prompt-num {
+  font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.14em;
+  color: var(--text-ghost); margin-bottom: 12px; display: block;
+}
+.prompt-type {
+  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px; display: block;
+}
+.prompt-text {
+  font-family: 'EB Garamond', serif; font-size: 15px; font-style: italic;
+  color: var(--text-mid); line-height: 1.85;
+  border-left: 1.5px solid var(--gold-dk);
+  padding-left: 18px;
+}
+.prompt-copy {
+  position: absolute; right: 24px; top: 24px;
+  font-size: 7.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-ghost); background: transparent; border: none;
+  cursor: pointer; padding: 4px 8px; transition: color 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+.prompt-copy:hover { color: var(--gold); }
+.prompt-copy.copied { color: #6eb89a; }
+
+/* ══════════════════════════════════════════════
+   AUTOMATION SECTION
+══════════════════════════════════════════════ */
+.auto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.auto-card {
+  padding: 36px; border: 0.5px solid var(--rule);
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s;
+}
+.auto-card:hover { border-color: rgba(200,169,110,0.4); }
+
+.auto-card-num {
+  font-family: 'Cinzel', serif; font-size: 9px; color: var(--text-ghost);
+  letter-spacing: 0.14em; margin-bottom: 16px; display: block;
+}
+.auto-card-title {
+  font-family: 'Cinzel', serif; font-size: 13px; color: var(--text);
+  letter-spacing: 0.08em; margin-bottom: 8px;
+}
+.auto-card-desc { font-size: 11px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+
+.workflow-preview {
+  background: rgba(0,0,0,0.3); border: 0.5px solid rgba(200,169,110,0.1);
+  border-radius: 4px; padding: 14px; font-size: 9.5px;
+  font-family: 'Poppins', monospace; color: #6eb89a;
+  line-height: 1.7; overflow: hidden;
+  max-height: 120px;
+}
+.wf-key { color: var(--gold-dk); }
+.wf-val { color: #9FE1CB; }
+.wf-brace { color: var(--text-dim); }
+
+.rss-list { display: flex; flex-direction: column; gap: 8px; }
+.rss-item {
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.3);
+  border: 0.5px solid rgba(200,169,110,0.08);
+  border-radius: 2px;
+  font-size: 9.5px; color: var(--text-dim);
+  font-family: 'Poppins', monospace;
+  display: flex; align-items: center; gap: 8px;
+}
+.rss-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-dk); flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════
+   BRAND ART SECTION
+══════════════════════════════════════════════ */
+.brand-art-display {
+  background: #070504;
+  border: 0.5px solid var(--rule);
+  border-radius: 2px;
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.brand-art-bg-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 65%);
+  animation: breathe 5s ease-in-out infinite;
+}
+.brand-arch-large {
+  width: 160px; height: 160px; margin: 0 auto 24px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 20px rgba(200,169,110,0.4));
+  position: relative; z-index: 1;
+  animation: arch-pulse 4s ease-in-out infinite;
+}
+.brand-arch-large svg { width:100%;height:100%; fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round; }
+
+/* Particle rings around logo */
+.particle-ring {
+  position: absolute; top: 50%; left: 50%;
+  width: 220px; height: 220px;
+  transform: translate(-50%, -50%);
+  border: 0.5px solid rgba(200,169,110,0.12);
+  border-radius: 50%;
+  animation: ring-spin 20s linear infinite;
+}
+.particle-ring:nth-child(2) {
+  width: 300px; height: 300px;
+  animation-duration: 35s; animation-direction: reverse;
+  border-color: rgba(200,169,110,0.06);
+}
+@keyframes ring-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.brand-art-title {
+  font-family: 'Cinzel', serif; font-size: 16px; font-weight: 400;
+  color: var(--text); letter-spacing: 0.14em; margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.brand-art-sub {
+  font-family: 'EB Garamond', serif; font-size: 14px; font-style: italic;
+  color: var(--text-dim); position: relative; z-index: 1;
+}
+
+.brand-desc {
+  font-size: 12px; color: var(--text-dim); line-height: 1.9; margin-top: 24px;
+}
+
+/* ══════════════════════════════════════════════
+   VISION / WHAT'S NEXT
+══════════════════════════════════════════════ */
+.vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+
+.vision-item {
+  padding: 40px 32px; border: 0.5px solid var(--rule);
+  border-right: none; position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.vision-item:last-child { border-right: 0.5px solid var(--rule); }
+.vision-item:hover { background: rgba(200,169,110,0.03); }
+
+.vision-icon {
+  font-family: 'Cinzel', serif; font-size: 28px; font-weight: 200;
+  color: rgba(200,169,110,0.2); margin-bottom: 16px;
+}
+.vision-title {
+  font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.1em;
+  color: var(--text); margin-bottom: 8px;
+}
+.vision-desc { font-size: 11px; color: var(--text-dim); line-height: 1.8; }
+
+/* ══════════════════════════════════════════════
+   CTA SECTION
+══════════════════════════════════════════════ */
+.cta-section {
+  text-align: center;
+  padding: 120px 48px;
+  position: relative;
+  border-top: 0.5px solid var(--rule);
+  background: var(--bg2);
+}
+.cta-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 200px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-arch {
+  width: 56px; height: 56px; color: var(--gold); margin: 0 auto 28px;
+  opacity: 0.5; animation: arch-pulse 4s ease-in-out infinite;
+}
+.cta-arch svg { width:100%;height:100%; fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round; }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,5vw,64px);
+  font-weight: 200; color: var(--text); letter-spacing: 0.05em;
+  line-height: 1.1; margin-bottom: 16px;
+}
+.cta-sub {
+  font-family: 'EB Garamond', serif; font-size: 18px; font-style: italic;
+  color: var(--text-dim); margin-bottom: 48px;
+}
+.cta-btn {
+  display: inline-block; padding: 18px 48px;
+  border: 0.5px solid var(--gold); background: transparent;
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  cursor: pointer; transition: all 0.4s; text-decoration: none;
+  margin: 0 8px;
+}
+.cta-btn:hover { background: var(--gold); color: var(--bg); }
+.cta-btn.filled { background: var(--gold); color: var(--bg); }
+.cta-btn.filled:hover { background: var(--gold-lt); }
+
+.cta-footer {
+  margin-top: 64px;
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-ghost);
+}
+.cta-footer-mark { width: 18px; height: 18px; color: var(--text-ghost); opacity: 0.4; }
+.cta-footer-mark svg { width:100%;height:100%; fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  section { padding: 70px 24px; }
+  .section-inner { padding: 0 24px; }
+  .cards-bg { padding: 70px 24px; }
+  .deliverables, .cards-grid { grid-template-columns: 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .case-left, .case-right { padding: 36px 24px; }
+  .auto-grid, .vision-grid { grid-template-columns: 1fr; }
+  .vision-item:last-child,
+  .vision-item { border-right: 0.5px solid var(--rule); }
+  .hero-stats { flex-direction: column; border: none; gap: 0; }
+  .hero-stat { border-right: none; border-bottom: 0.5px solid var(--rule); }
+  .pipeline-flow { gap: 0; }
+  .pipe-step { min-width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-mark">
+    <svg viewBox="0 0 100 100">
+      <rect x="4" y="4" width="92" height="92"/>
+      <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+      <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+      <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+      <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+      <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+    </svg>
+  </div>
+  <div class="nav-title">The Kirk McDonald Group</div>
+  <a class="nav-cta" href="#cta">Engage</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" style="max-width:100%;padding:120px 24px 80px;">
+  <div class="hero-glow"></div>
+  <div class="hero-line-l"></div>
+  <div class="hero-line-r"></div>
+
+  <div class="hero-arch">
+    <svg viewBox="0 0 100 100">
+      <rect x="4" y="4" width="92" height="92"/>
+      <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+      <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+      <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+      <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+      <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+    </svg>
+  </div>
+
+  <div class="eyebrow hero-eyebrow reveal">Portfolio of Delivered Work</div>
+
+  <div class="hero-name reveal" style="transition-delay:0.1s">AI Content<br>Director</div>
+
+  <div class="hero-sub-rule reveal" style="transition-delay:0.2s"></div>
+
+  <div class="hero-role reveal" style="transition-delay:0.3s">
+    Brand Identity · Virtual Tour Pipeline · Automation Systems
+  </div>
+  <div class="hero-company reveal" style="transition-delay:0.4s">
+    For The Kirk McDonald Group · Fort Worth, Texas
+  </div>
+
+  <div class="hero-stats reveal" style="transition-delay:0.5s">
+    <div class="hero-stat">
+      <span class="hero-stat-val">5</span>
+      <span class="hero-stat-label">Deliverables</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">9</span>
+      <span class="hero-stat-label">Tour Clips</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">3</span>
+      <span class="hero-stat-label">Card Variants</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">∞</span>
+      <span class="hero-stat-label">Scalable</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <div class="hero-scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- ── GOLD RULE ── -->
+<div class="gold-rule reveal"></div>
+
+<!-- ══ DELIVERABLES GRID ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ I</span>
+    <h2 class="section-title">What I Built<br>for You</h2>
+    <p class="section-desc">Six distinct systems delivered — from brand identity to automated content pipelines — all designed to make the Kirk McDonald Group the most visually dominant listing team in Fort Worth.</p>
+  </div>
+
+  <div class="deliverables">
+
+    <div class="deliv-card reveal" style="transition-delay:0.05s">
+      <span class="deliv-num">№ I</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><path d="M2 12h4M18 12h4"/></svg>
+      </div>
+      <div class="deliv-title">Arch Luminance<br>Brand Art</div>
+      <div class="deliv-desc">Generative p5.js animation following the exact bezier curves of the Kirk McDonald Group logo mark. Particle systems, Perlin noise smoke, layered glow effects, and a full interactive control sidebar. Fully self-contained HTML artifact.</div>
+      <span class="deliv-tag live">Live</span>
+      <span class="deliv-tag">p5.js</span>
+      <span class="deliv-tag">Generative</span>
+    </div>
+
+    <div class="deliv-card reveal" style="transition-delay:0.1s">
+      <span class="deliv-num">№ II</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+      </div>
+      <div class="deliv-title">Digital Business<br>Cards × 3</div>
+      <div class="deliv-desc">Three obsessively refined digital card templates — The Bone (ivory letterpress), The Obsidian (pure black, zero ornament), The Razor (white surgical precision). Each exports a .vcf contact file. Cormorant Garamond, Cinzel, EB Garamond typography throughout.</div>
+      <span class="deliv-tag live">Live</span>
+      <span class="deliv-tag">HTML/CSS</span>
+      <span class="deliv-tag">vCard</span>
+    </div>
+
+    <div class="deliv-card reveal" style="transition-delay:0.15s">
+      <span class="deliv-num">№ III</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      </div>
+      <div class="deliv-title">Virtual Tour<br>Pipeline</div>
+      <div class="deliv-desc">Complete Grok Imagine image-to-video workflow validated through real-world testing. Single-photo-per-clip methodology, mode selection rules, prompt engineering principles, download timing protocol. Produces cinematic property walkthroughs with zero on-site visits.</div>
+      <span class="deliv-tag live">Live</span>
+      <span class="deliv-tag">Grok Imagine</span>
+      <span class="deliv-tag">CapCut</span>
+    </div>
+
+    <div class="deliv-card reveal" style="transition-delay:0.2s">
+      <span class="deliv-num">№ IV</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="deliv-title">2420 Lofton Terrace<br>Assembly Guide</div>
+      <div class="deliv-desc">Full production document for the first completed listing video — 9 clips, ~75 seconds runtime, 8 transitions with exact timing. CapCut and iMovie app settings, color grades, music recommendations, and clip-by-clip narrative direction. Aimed at affluent couples.</div>
+      <span class="deliv-tag live">Delivered</span>
+      <span class="deliv-tag">Production</span>
+    </div>
+
+    <div class="deliv-card reveal" style="transition-delay:0.25s">
+      <span class="deliv-num">№ V</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+      </div>
+      <div class="deliv-title">Automation<br>System</div>
+      <div class="deliv-desc">n8n workflow (.json) monitoring r/grok, r/PromptEngineering, and r/realestate for new Grok image-to-video techniques. RSS feeds for QuickRSS.app, webhook routing to Slack/Discord, and a Zapier pipeline to refine and push prompts into the company Grok account automatically.</div>
+      <span class="deliv-tag live">Live</span>
+      <span class="deliv-tag">n8n</span>
+      <span class="deliv-tag">Zapier</span>
+      <span class="deliv-tag">RSS</span>
+    </div>
+
+    <div class="deliv-card reveal" style="transition-delay:0.3s">
+      <span class="deliv-num">№ VI</span>
+      <div class="deliv-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="deliv-title">Prompt Library &<br>Production Guide</div>
+      <div class="deliv-desc">Curated collection of battle-tested Grok Imagine prompts for guided walkthroughs, drone fly-bys, virtual staging, bedroom tours, exterior transitions, and kitchen reveals. Plus a Master Production Guide PDF capturing all workflow rules, quality benchmarks, and scaling strategy.</div>
+      <span class="deliv-tag live">Delivered</span>
+      <span class="deliv-tag">Prompts</span>
+      <span class="deliv-tag">PDF Guide</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ BUSINESS CARDS SHOWCASE ══ -->
+<div class="cards-bg">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">№ II</span>
+      <h2 class="section-title">Brand Identity<br>Cards</h2>
+      <p class="section-desc">Three obsessively refined digital business cards. Each one a complete design philosophy. Patrick Bateman would approve all three — and agonize over which to print.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- THE BONE -->
+      <div class="reveal" style="transition-delay:0.05s">
+        <div class="mini-card">
+          <div class="mc-bone">
+            <div class="mc-bone-top"></div>
+            <div class="mc-bone-mark">
+              <svg viewBox="0 0 100 100">
+                <rect x="4" y="4" width="92" height="92"/>
+                <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+                <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+                <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+                <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+                <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+              </svg>
+            </div>
+            <div class="mc-bone-eye">The Kirk McDonald Group</div>
+            <div class="mc-bone-name">Kirk McDonald</div>
+            <div class="mc-bone-rule"></div>
+            <div class="mc-bone-role" style="font-family:'EB Garamond',serif;font-style:italic;">Realtor · Compass Realty</div>
+            <div class="mc-bone-space"></div>
+            <div class="mc-bone-label">Mobile</div>
+            <div class="mc-bone-phone">(817) 442-2508</div>
+            <div class="mc-bone-label" style="margin-top:4%">Email</div>
+            <div class="mc-bone-phone" style="font-size:clamp(4px,1.1vw,8px);">kirk.mcdonald@compass.com</div>
+            <div class="mc-bone-bottom"></div>
+          </div>
+        </div>
+        <div class="card-label">
+          <span class="card-label-title">The Bone</span>
+          Ivory letterpress · Cinzel + EB Garamond
+        </div>
+      </div>
+
+      <!-- THE OBSIDIAN -->
+      <div class="reveal" style="transition-delay:0.12s">
+        <div class="mini-card">
+          <div class="mc-obsidian">
+            <div class="mc-obs-mark">
+              <svg viewBox="0 0 100 100">
+                <rect x="4" y="4" width="92" height="92"/>
+                <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+                <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+                <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+                <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+                <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+              </svg>
+            </div>
+            <div class="mc-obs-first">Kirk</div>
+            <div class="mc-obs-last">McDonald</div>
+            <div class="mc-obs-rule"></div>
+            <div style="display:flex;flex-direction:column;gap:2%;text-align:center;">
+              <div class="mc-obs-line hi">The Kirk McDonald Group</div>
+              <div class="mc-obs-line">Realtor · Compass</div>
+              <div class="mc-obs-line" style="margin-top:4%;">(817) 442-2508</div>
+              <div class="mc-obs-line">kirk.mcdonald@compass.com</div>
+              <div class="mc-obs-line">Fort Worth, Texas</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-label">
+          <span class="card-label-title">The Obsidian</span>
+          Pure black · Cormorant 200 weight
+        </div>
+      </div>
+
+      <!-- THE RAZOR -->
+      <div class="reveal" style="transition-delay:0.19s">
+        <div class="mini-card">
+          <div class="mc-razor">
+            <div class="mc-razor-stripe"></div>
+            <div class="mc-razor-mark">
+              <svg viewBox="0 0 100 100">
+                <rect x="4" y="4" width="92" height="92"/>
+                <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+                <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+                <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+                <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+                <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+              </svg>
+            </div>
+            <div class="mc-razor-eye">The Kirk McDonald Group</div>
+            <div class="mc-razor-name">Kirk McDonald</div>
+            <div class="mc-razor-role" style="font-family:'EB Garamond',serif;font-style:italic;">Realtor · Compass · Fort Worth</div>
+            <div class="mc-razor-div"></div>
+            <div class="mc-razor-space"></div>
+            <div class="mc-razor-th">Phone</div>
+            <div class="mc-razor-td">(817) 442-2508</div>
+            <div class="mc-razor-th">Email</div>
+            <div class="mc-razor-td" style="font-size:clamp(4px,1.1vw,8px);">kirk.mcdonald@compass.com</div>
+            <div class="mc-razor-th">License</div>
+            <div class="mc-razor-td">#0554662 · Texas</div>
+          </div>
+        </div>
+        <div class="card-label">
+          <span class="card-label-title">The Razor</span>
+          Near-white · 3px gold stripe · precision grid
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ PIPELINE ══ -->
+<div class="pipeline-strip section-full">
+  <div class="section-inner" style="padding-bottom:48px">
+    <div class="section-header reveal">
+      <span class="section-num">№ III</span>
+      <h2 class="section-title">The Production<br>Pipeline</h2>
+      <p class="section-desc">From a single listing photo to a finished cinematic property tour. No drone. No site visit. No crew. Just validated methodology.</p>
+    </div>
+  </div>
+  <div class="pipeline-flow reveal">
+    <div class="pipe-step">
+      <div class="pipe-num">01</div>
+      <div class="pipe-title">Source Assets</div>
+      <div class="pipe-desc">Client provides listing photos, MLS data, floor plans. No on-site visit required. Any quality phone photo works as a starting frame.</div>
+      <div class="pipe-tool">Listing Photos · MLS Data · Blueprints</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">02</div>
+      <div class="pipe-title">Prompt Engineering</div>
+      <div class="pipe-desc">Each photo gets a tailored motion prompt — camera movement, lighting direction, virtual staging notes, duration target. One image per prompt, no combos.</div>
+      <div class="pipe-tool">Prompt Library · Room Dimensions</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">03</div>
+      <div class="pipe-title">Grok Imagine</div>
+      <div class="pipe-desc">Aurora engine generates 8–14s cinematic clips. Auto-mode selected. First acceptable result downloaded immediately. No redo function used — quality degrades.</div>
+      <div class="pipe-tool">Grok Imagine · Aurora Engine</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">04</div>
+      <div class="pipe-title">Quality Review</div>
+      <div class="pipe-desc">Each clip reviewed for deformation artifacts, motion quality, spatial coherence. Failed clips retried with one modified prompt element before regenerating.</div>
+      <div class="pipe-tool">Validated Criteria</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">05</div>
+      <div class="pipe-title">Assembly</div>
+      <div class="pipe-desc">Clips ordered per narrative flow. Cross dissolves at 0.4–0.8s between rooms. Slow fade reveal for hero shots. CapCut or iMovie with Cinema LUT at 40–50%.</div>
+      <div class="pipe-tool">CapCut · iMovie</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">06</div>
+      <div class="pipe-title">Final Delivery</div>
+      <div class="pipe-desc">1080p 30fps export. Address title card in first 5 seconds. Luxury real estate music at 20–25% volume. Ready for MLS, listing sites, social media.</div>
+      <div class="pipe-tool">MP4 · 1080p · 30fps</div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ LOFTON TERRACE CASE STUDY ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ IV</span>
+    <h2 class="section-title">Case Study</h2>
+    <p class="section-desc">The first completed listing video built entirely from provided photos using the validated pipeline.</p>
+  </div>
+
+  <div class="case-grid reveal">
+    <div class="case-left">
+      <div class="eyebrow" style="margin-bottom:10px">Completed Listing</div>
+      <div class="case-title">2420 Lofton<br>Terrace</div>
+      <div class="case-address">Fort Worth, Texas</div>
+      <div class="case-desc">A white colonial with stone wall, mature trees, stone fireplace, gold chandelier dining, full kitchen suite, primary suite with gallery wall, guest bedroom, and a showstopper pool + pergola + carriage house backyard. Target audience: affluent couples.</div>
+      <div class="gold-rule-left"></div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <span class="case-stat-val">9</span>
+          <span class="case-stat-lbl">Clips</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">~75s</span>
+          <span class="case-stat-lbl">Runtime</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">8</span>
+          <span class="case-stat-lbl">Transitions</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">0</span>
+          <span class="case-stat-lbl">Site Visits</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-right">
+      <div class="eyebrow" style="margin-bottom:16px">Assembly Order</div>
+      <div class="clip-list">
+        <div class="clip-item">
+          <div class="clip-n" style="background:rgba(200,169,110,0.15);border-color:#0F6E56;color:#6eb89a;">1</div>
+          <div>
+            <div class="clip-info-title">Exterior backyard elevation <span style="font-size:9px;color:#6eb89a;margin-left:6px;">OPENER</span></div>
+            <div class="clip-info-sub">Wide establish — white colonial, stone wall, mature trees · 10–12 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">2</div>
+          <div>
+            <div class="clip-info-title">Living room — fireplace + dining open concept</div>
+            <div class="clip-info-sub">Dolly forward past sofas toward stone fireplace · 8–10 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">3</div>
+          <div>
+            <div class="clip-info-title">Kitchen — bar island approach</div>
+            <div class="clip-info-sub">Forward glide past artwork → bar stools → pendant lights · 7–8 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">4</div>
+          <div>
+            <div class="clip-info-title">Kitchen — sink wall detail</div>
+            <div class="clip-info-sub">Pan across white cabinets, marble backsplash, garden window · 6 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">5</div>
+          <div>
+            <div class="clip-info-title">Kitchen — fridge wall + flow to dining</div>
+            <div class="clip-info-sub">Stainless fridge wall, pan right through doorway into dining · 7 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">6</div>
+          <div>
+            <div class="clip-info-title">Primary bedroom — dresser + king bed + gallery wall</div>
+            <div class="clip-info-sub">Push forward past walnut dresser, reveal upholstered headboard · 8 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">7</div>
+          <div>
+            <div class="clip-info-title">Primary bedroom — TV wall + en-suite peek</div>
+            <div class="clip-info-sub">Pan left to right: art wall → en-suite → mounted TV · 6–7 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n">8</div>
+          <div>
+            <div class="clip-info-title">Guest bedroom — four-poster bed + photo gallery wall</div>
+            <div class="clip-info-sub">Forward approach to cherry four-poster, gold drapery · 6 s</div>
+          </div>
+        </div>
+        <div class="clip-item">
+          <div class="clip-n money">9</div>
+          <div>
+            <div class="clip-info-title">Pool + pergola + carriage house <span style="font-size:9px;color:#6eb89a;margin-left:6px;">MONEY SHOT</span></div>
+            <div class="clip-info-sub">Aerial descend above ivy wall → pool + spa → stone carriage house · 12–14 s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ PROMPT LIBRARY ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ V</span>
+    <h2 class="section-title">Prompt<br>Library</h2>
+    <p class="section-desc">Validated Grok Imagine prompts for property video generation. Each tested against the single-image-per-clip rule. Copy and deploy directly into the company Grok account.</p>
+  </div>
+
+  <div class="prompt-grid">
+
+    <div class="prompt-item reveal">
+      <button class="prompt-copy" onclick="copyPrompt(this)">Copy</button>
+      <span class="prompt-num">PROMPT № 01</span>
+      <span class="prompt-type">Guided Walkthrough · Living Room</span>
+      <div class="prompt-text" data-prompt="Cinematic 12-second real estate guided tour: smooth forward camera glide through this empty living room, auto virtual stage with modern furniture, natural light, eye-level buyer perspective, photorealistic luxury listing">
+        "Cinematic 12-second real estate guided tour: smooth forward camera glide through this empty living room, auto virtual stage with modern furniture, natural light, eye-level buyer perspective, photorealistic luxury listing"
+      </div>
+    </div>
+
+    <div class="prompt-item reveal" style="transition-delay:0.08s">
+      <button class="prompt-copy" onclick="copyPrompt(this)">Copy</button>
+      <span class="prompt-num">PROMPT № 02</span>
+      <span class="prompt-type">Aerial Fly-By · Exterior</span>
+      <div class="prompt-text" data-prompt="Drone-style aerial fly-by: start overhead on this house exterior, smooth orbit and gentle descent to backyard, golden hour lighting, professional marketing video from single photo">
+        "Drone-style aerial fly-by: start overhead on this house exterior, smooth orbit and gentle descent to backyard, golden hour lighting, professional marketing video from single photo"
+      </div>
+    </div>
+
+    <div class="prompt-item reveal" style="transition-delay:0.16s">
+      <button class="prompt-copy" onclick="copyPrompt(this)">Copy</button>
+      <span class="prompt-num">PROMPT № 03</span>
+      <span class="prompt-type">Full Transition · Exterior to Interior</span>
+      <div class="prompt-text" data-prompt="Full property transition video: exterior approach, front door opens, seamless glide into virtually staged kitchen and master suite, Steadicam motion, bright daytime, listing-ready">
+        "Full property transition video: exterior approach, front door opens, seamless glide into virtually staged kitchen and master suite, Steadicam motion, bright daytime, listing-ready"
+      </div>
+    </div>
+
+    <div class="prompt-item reveal" style="transition-delay:0.24s">
+      <button class="prompt-copy" onclick="copyPrompt(this)">Copy</button>
+      <span class="prompt-num">PROMPT № 04</span>
+      <span class="prompt-type">Virtual Staging · Luxury Kitchen</span>
+      <div class="prompt-text" data-prompt="Smooth eye-level guided video walkthrough of this kitchen, virtually stage with high-end quartz counters, stainless appliances, island with bar stools, warm pendant lights, fresh herbs on windowsill, slow forward dolly camera through the space, natural daylight, luxury real estate listing style, photorealistic, 12-second cinematic motion">
+        "Smooth eye-level guided video walkthrough of this kitchen, virtually stage with high-end quartz counters, stainless appliances, island with bar stools, warm pendant lights, fresh herbs on windowsill, slow forward dolly camera through the space, natural daylight, luxury real estate listing style, photorealistic, 12-second cinematic motion"
+      </div>
+    </div>
+
+    <div class="prompt-item reveal" style="transition-delay:0.32s">
+      <button class="prompt-copy" onclick="copyPrompt(this)">Copy</button>
+      <span class="prompt-num">PROMPT № 05</span>
+      <span class="prompt-type">Master Bedroom · Luxury Tour</span>
+      <div class="prompt-text" data-prompt="Cinematic guided tour video of this master bedroom: slow pan from doorway revealing virtually staged king bed with luxury linens, nightstands, reading lamps, cozy rug and artwork, then smooth walk-around motion at buyer eye level, soft morning light through windows, calm real estate listing aesthetic, no text, 10 seconds">
+        "Cinematic guided tour video of this master bedroom: slow pan from doorway revealing virtually staged king bed with luxury linens, nightstands, reading lamps, cozy rug and artwork, then smooth walk-around motion at buyer eye level, soft morning light through windows, calm real estate listing aesthetic, no text, 10 seconds"
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ AUTOMATION SYSTEM ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ VI</span>
+    <h2 class="section-title">Automation<br>System</h2>
+    <p class="section-desc">A self-running content intelligence pipeline that monitors Reddit, refines prompts for real estate, and routes everything to the company Grok account — without any manual intervention.</p>
+  </div>
+
+  <div class="auto-grid">
+
+    <div class="auto-card reveal">
+      <span class="auto-card-num">COMPONENT № 01</span>
+      <div class="auto-card-title">n8n Workflow · .json</div>
+      <div class="auto-card-desc">Ready-to-import workflow watching r/grok, r/PromptEngineering, and r/realestate. Extracts image-to-video prompts, rewrites them for property use, and routes to Slack, email, or Google Drive automatically.</div>
+      <div class="workflow-preview">
+        <span class="wf-brace">{</span><br>
+        &nbsp;&nbsp;<span class="wf-key">"name"</span>: <span class="wf-val">"RealEstate Grok Image-to-Video Scraper"</span>,<br>
+        &nbsp;&nbsp;<span class="wf-key">"nodes"</span>: <span class="wf-brace">[</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="wf-brace">{</span> <span class="wf-key">"name"</span>: <span class="wf-val">"Reddit Trigger"</span> <span class="wf-brace">}</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="wf-brace">{</span> <span class="wf-key">"name"</span>: <span class="wf-val">"Clean for Real Estate"</span> <span class="wf-brace">}</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="wf-brace">{</span> <span class="wf-key">"name"</span>: <span class="wf-val">"Webhook Notification"</span> <span class="wf-brace">}</span><br>
+        &nbsp;&nbsp;<span class="wf-brace">]</span><br>
+        <span class="wf-brace">}</span>
+      </div>
+    </div>
+
+    <div class="auto-card reveal" style="transition-delay:0.1s">
+      <span class="auto-card-num">COMPONENT № 02</span>
+      <div class="auto-card-title">RSS Feeds · QuickRSS Ready</div>
+      <div class="auto-card-desc">Live Reddit RSS feeds configured for QuickRSS.app. Keyword-filtered to catch only Grok image-to-video and real estate content. Paste-and-go with no technical setup required.</div>
+      <div class="rss-list">
+        <div class="rss-item">
+          <div class="rss-dot"></div>
+          reddit.com/r/grok+PromptEngineering+realestate/new.rss
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#6eb89a;"></div>
+          /search.rss?q=Grok+Imagine+OR+image+to+video+OR+drone
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:var(--text-ghost);"></div>
+          rss.app — custom keyword-filtered feed builder
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-card reveal" style="transition-delay:0.2s">
+      <span class="auto-card-num">COMPONENT № 03</span>
+      <div class="auto-card-title">Zapier Templates · Reddit → Grok</div>
+      <div class="auto-card-desc">Two Zapier automation templates. Zap 1: Reddit new post → Grok prompt refiner → Slack/Drive. Zap 2: Property photo upload to Drive → auto Grok Imagine video generation → team notification. Under 15 minutes to deploy.</div>
+      <div class="rss-list">
+        <div class="rss-item">
+          <div class="rss-dot"></div>
+          Zap 1 — Reddit → Prompt Refiner → Notify
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#6eb89a;"></div>
+          Zap 2 — Photo Upload → Grok Video → Deliver
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-card reveal" style="transition-delay:0.3s">
+      <span class="auto-card-num">COMPONENT № 04</span>
+      <div class="auto-card-title">What Gets Replaced</div>
+      <div class="auto-card-desc">Every component in this system exists to eliminate a physical cost. The math is simple and the pipeline scales to every new listing with no additional overhead.</div>
+      <div class="rss-list">
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#8a6e3a;"></div>
+          Drone operator — eliminated
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#8a6e3a;"></div>
+          Site visit for video — eliminated
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#8a6e3a;"></div>
+          Video editing hours — dramatically reduced
+        </div>
+        <div class="rss-item">
+          <div class="rss-dot" style="background:#6eb89a;"></div>
+          Listing video quality — elevated
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ BRAND ART ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ VII</span>
+    <h2 class="section-title">Generative<br>Brand Art</h2>
+    <p class="section-desc">Algorithmic art built from the exact geometry of the Kirk McDonald Group logo. Particles trace the bezier curves of the three cathedral arches. Perlin noise smoke, layered glow, interactive control panel.</p>
+  </div>
+
+  <div class="auto-grid">
+    <div class="reveal">
+      <div class="brand-art-display">
+        <div class="brand-art-bg-glow"></div>
+        <div class="particle-ring"></div>
+        <div class="particle-ring" style="width:300px;height:300px;"></div>
+        <div class="brand-arch-large">
+          <svg viewBox="0 0 100 100">
+            <rect x="4" y="4" width="92" height="92"/>
+            <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+            <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+            <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+            <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+            <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+          </svg>
+        </div>
+        <div class="brand-art-title">Arch Luminance</div>
+        <div class="brand-art-sub">Generative Brand Identity System</div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s;display:flex;flex-direction:column;gap:16px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--text);line-height:1.4;">
+        The logo mark — three gothic cathedral arches inside a square frame — rendered as a living system.
+      </div>
+      <div class="brand-desc">
+        Particles spawn along the bezier path of each arch, inherit velocity from Perlin noise fields, and decay with trailing phosphor glow. The dark smoky background matches the brand's existing aesthetic. Every parameter is exposed in a sidebar: particle count, speed, glow intensity, noise scale, color temperature.
+      </div>
+      <div class="brand-desc" style="margin-top:8px;">
+        Designed as a title card for property tour openers. Loops cleanly. Exports as video. Scales to poster and print. The foundation of a full generative brand system.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <span class="deliv-tag live">Delivered</span>
+        <span class="deliv-tag">p5.js</span>
+        <span class="deliv-tag">Perlin Noise</span>
+        <span class="deliv-tag">Interactive Controls</span>
+        <span class="deliv-tag">Loop-Ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule reveal"></div>
+
+<!-- ══ WHAT'S NEXT ══ -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-num">№ VIII</span>
+    <h2 class="section-title">What's<br>Next</h2>
+    <p class="section-desc">The foundation is built and validated. Here is what a continued engagement produces.</p>
+  </div>
+
+  <div class="vision-grid">
+
+    <div class="vision-item reveal">
+      <div class="vision-icon">I</div>
+      <div class="vision-title">Brand Art Expansion</div>
+      <div class="vision-desc">Static print-quality poster from Arch Luminance. Looping video title card for all property tour openers. Broader brand system — motion graphics, email signatures, listing slide decks.</div>
+    </div>
+
+    <div class="vision-item reveal" style="transition-delay:0.1s">
+      <div class="vision-icon">II</div>
+      <div class="vision-title">Tour Pipeline Scale</div>
+      <div class="vision-desc">Every new listing processed through the validated workflow. Findings from 2420 Lofton Terrace incorporated into every future shoot. Turnaround time compresses as prompt library grows.</div>
+    </div>
+
+    <div class="vision-item reveal" style="transition-delay:0.2s">
+      <div class="vision-icon">III</div>
+      <div class="vision-title">Floor Plan Integration</div>
+      <div class="vision-desc">Spatial data from blueprints feeds directly into prompt engineering — actual room dimensions, adjacencies, and sightlines produce photorealistic camera paths that match the real property geometry.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<div class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-arch">
+    <svg viewBox="0 0 100 100">
+      <rect x="4" y="4" width="92" height="92"/>
+      <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+      <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+      <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+      <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+      <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+    </svg>
+  </div>
+
+  <div class="cta-title reveal">I'm the person<br>for this job.</div>
+  <div class="cta-sub reveal" style="transition-delay:0.1s">Every deliverable above was built specifically for the Kirk McDonald Group.<br>No templates. No generic AI output. Purpose-built, brand-coherent, production-validated.</div>
+
+  <div class="reveal" style="transition-delay:0.2s">
+    <a class="cta-btn filled" href="mailto:">Engage Full-Time</a>
+    <a class="cta-btn" href="#">View All Deliverables</a>
+  </div>
+
+  <div class="cta-footer reveal" style="transition-delay:0.3s">
+    <div class="cta-footer-mark">
+      <svg viewBox="0 0 100 100">
+        <rect x="4" y="4" width="92" height="92"/>
+        <line x1="35.3" y1="4" x2="35.3" y2="96"/>
+        <line x1="64.7" y1="4" x2="64.7" y2="96"/>
+        <path d="M4,96 Q4,14 19.65,14"/><path d="M19.65,14 Q35.3,14 35.3,96"/>
+        <path d="M35.3,96 Q35.3,14 50,14"/><path d="M50,14 Q64.7,14 64.7,96"/>
+        <path d="M64.7,96 Q64.7,14 80.35,14"/><path d="M80.35,14 Q96,14 96,96"/>
+      </svg>
+    </div>
+    <span>The Kirk McDonald Group</span>
+    <span style="opacity:0.3">·</span>
+    <span>Fort Worth, Texas</span>
+    <span style="opacity:0.3">·</span>
+    <span>AI Content Director</span>
+  </div>
+</div>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal, .reveal-fast').forEach(el => observer.observe(el));
+
+// ── PROMPT COPY ──
+function copyPrompt(btn) {
+  const promptEl = btn.closest('.prompt-item').querySelector('.prompt-text');
+  const text = promptEl.dataset.prompt || promptEl.textContent.trim().replace(/^"|"$/g,'');
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = '—';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+// ── STAT COUNTER ANIMATION ──
+function animateCounters() {
+  document.querySelectorAll('.hero-stat-val').forEach(el => {
+    const target = el.textContent;
+    if (target === '∞' || target.includes('s') || target.includes('+')) return;
+    const num = parseInt(target);
+    if (isNaN(num)) return;
+    let start = 0;
+    const step = Math.ceil(num / 20);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= num) { el.textContent = target; clearInterval(timer); }
+      else el.textContent = start;
+    }, 50);
+  });
+}
+
+// Trigger counters when hero stats are visible
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
+}, { threshold: 0.5 });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) statsObs.observe(heroStats);
+</script>
+
+</body>
+</html>
